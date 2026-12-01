@@ -1,0 +1,87 @@
+@baseUrl = http://localhost:5024
+# Depois de rodar o passo 3 (Login), cole o token JWT retornado aqui embaixo:
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjIiLCJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiUHJvZi4gQ2FybG9zIFNpbHZhIiwiaHR0cDovL3NjaGVtYXMueG1sc29hcC5vcmcvd3MvMjAwNS8wNS9pZGVudGl0eS9jbGFpbXMvZW1haWxhZGRyZXNzIjoiY2FybG9zQGVzY29sYS5jb20iLCJodHRwOi8vc2NoZW1hcy5taWNyb3NvZnQuY29tL3dzLzIwMDgvMDYvaWRlbnRpdHkvY2xhaW1zL3JvbGUiOiJQcm9mZXNzb3IiLCJleHAiOjE3OTYxODEyOTksImlzcyI6Ik5leHVzQWNhZGVtaWNvLkFwaSIsImF1ZCI6Ik5leHVzQWNhZGVtaWNvLkNsaWVudCJ9.WzA7no7Z5_ykZcyAr-omCCWv5TV7126VOEfc7csnMA8
+
+### 1. Cadastrar um Professor (anote o id retornado, ex: 1)
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "nome": "Prof. Carlos Silva",
+  "email": "carlos@escola.com",
+  "senha": "123456",
+  "role": "Professor"
+}
+
+### 2. Cadastrar um Aluno (anote o id retornado, ex: 2)
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "nome": "João Aluno",
+  "email": "joao@escola.com",
+  "senha": "123456",
+  "role": "Aluno"
+}
+
+### 3. Fazer Login e pegar o Token JWT
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "carlos@escola.com",
+  "senha": "123456"
+}
+
+### 4. Validar Token (deve retornar os dados do usuário logado)
+GET {{baseUrl}}/api/auth/me
+Authorization: Bearer {{token}}
+
+### 5. Criar uma Turma (se der erro no turno, a resposta mostra os nomes exatos do enum)
+POST {{baseUrl}}/api/turmas
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nome": "3º Ano A",
+  "anoLetivo": 2026,
+  "turno": "Matutino"
+}
+
+### 6. Criar uma Disciplina (ajuste turmaId e professorId conforme os IDs retornados)
+POST {{baseUrl}}/api/disciplinas
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nome": "Matemática",
+  "turmaId": 1,
+  "professorId": 2
+}
+
+### 7. Matricular o Aluno na Turma (ajuste alunoId e turmaId)
+POST {{baseUrl}}/api/matriculas
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "alunoId": 3,
+  "turmaId": 1
+}
+
+### 8. Lançar Nota do 1º Bimestre
+POST {{baseUrl}}/api/avaliacoes
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "matriculaId": 1,
+  "disciplinaId": 1,
+  "bimestre": 1,
+  "nota": 8.5,
+  "faltas": 2
+}
+
+### 9. Consultar Boletim completo da matrícula
+GET {{baseUrl}}/api/avaliacoes/boletim/1
+Authorization: Bearer {{token}}
