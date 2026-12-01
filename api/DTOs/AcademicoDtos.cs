@@ -1,7 +1,7 @@
 namespace NexusAcademico.Api.DTOs;
 
 // Users
-public record UserResponse(int Id,string Nome,string Email, string Role);
+public record UserResponse(int Id,string Nome,string Email, string Role, DateTime CriadoEm);
 public record UpdateUserRequest(string Nome, string Email, string Role);
 
 // Turmas
@@ -17,7 +17,7 @@ public record DisciplinaResponse(int Id, string Nome, int TurmaId, string TurmaN
 // Matriculas
 public record CreateMatriculaRequest(int AlunoId, int TurmaId);
 public record UpdateMatriculaStatusRequest(string Status);
-public record MatriculasResponse(
+public record MatriculaResponse(
     int Id,
     int AlunoId,
     string AlunoNome,
